@@ -2,9 +2,9 @@
 
 > **Môn học:** Toán cho Khoa học Máy tính (**CS115**) — **Nhóm 6**  
 > **Thành viên thực hiện:**
-> - **Nguyễn Triều Vỹ**
-> - **Đoàn Minh Tuấn**
 > - **Phùng Chấn Hưng**
+> - **Đoàn Minh Tuấn**
+> - **Nguyễn Triều Vỹ**
 
 ---
 
