@@ -1,0 +1,29 @@
+[Ghi chú khi gom code] Bản trong code_tong_hop: accounts.json đặt ở <gốc dự án>\modeling\accounts.json (xem accounts.example.json);
+kết quả và runs/ vẫn ở <gốc dự án>\modeling\; analyze.py nay nằm ở ..\5_phan_tich\. Xem README.md ở thư mục code_tong_hop.
+
+CÁCH CHẠY (chỉ cần làm 1 lần)
+=============================
+1. (Nên làm) Mở accounts.json, điền "username" Kaggle cho acc1/acc2/acc3. Để trống thì script tự dò.
+   Nếu dò không ra, cửa sổ sẽ hỏi bạn gõ vào.
+2. Double-click RUN_ALL.bat rồi để cửa sổ mở (tắt màn hình được, máy sẽ không tự ngủ).
+   - Upload dữ liệu lên cả 3 tài khoản (dataset riêng tư "cs115-fraud-clean").
+   - Chạy thử trên mẫu nhỏ (~15-40 phút) để bắt lỗi trước. Cấu hình nào lỗi sẽ bị loại.
+   - Chia 394 cấu hình thành 12 kernel (4 mỗi tài khoản). Kaggle tự xếp hàng.
+   - Kernel nào xong thì tải kết quả về. Job nào chưa chạy (hết giờ/sập) thì tự đẩy kernel mới chạy lại.
+   - Xong hết thì tự chạy analyze.py.
+3. Lỡ tắt máy hoặc tắt cửa sổ: chạy lại RUN_ALL.bat, nó tiếp tục từ chỗ dừng (trạng thái lưu ở runs/state.json).
+   Kernel đã đẩy lên Kaggle vẫn tiếp tục chạy kể cả khi máy bạn tắt.
+4. Xem tiến độ: STATUS.bat, hoặc mở runs/orchestrator.log, hoặc vào kaggle.com/code của từng tài khoản.
+
+KẾT QUẢ (thư mục results/)
+- Ket_qua_mo_hinh.xlsx : bảng đầy đủ (siêu tham số + ~25 chỉ số), tốt nhất mỗi họ, tổng hợp, quét tham số, mỗi họ 1 sheet
+- figures/*.png        : 12+ loại đồ thị so sánh
+- TOM_TAT.md           : bảng xếp hạng nhanh
+- submission_*.csv     : file nộp bài (mô hình tốt nhất, trung bình top-3)
+
+LỆNH KHÁC
+- python orchestrator.py --merge-only : gộp những gì đã tải về và vẽ lại đồ thị (khi muốn xem kết quả giữa chừng)
+- python analyze.py                   : chỉ vẽ lại đồ thị/bảng
+- Muốn thêm/bớt cấu hình: sửa grid.py, chạy lại RUN_ALL.bat (chỉ cấu hình mới được chạy thêm)
+
+BẢO MẬT: accounts.json chứa token Kaggle. Đừng nộp/chia sẻ file này. Xong việc nên vào Kaggle > Settings > API để thu hồi token.

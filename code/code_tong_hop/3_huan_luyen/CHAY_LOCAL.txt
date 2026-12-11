@@ -1,0 +1,16 @@
+[Ghi chú khi gom code] Bản trong code_tong_hop: kết quả vẫn ghi vào <gốc dự án>\modeling\results\;
+bước analyze nay chạy bằng:  python ..\5_phan_tich\analyze.py   Xem README.md ở thư mục code_tong_hop.
+
+CHẠY KHÔNG CẦN KAGGLE (bản đã dùng để ra kết quả hiện tại)
+=========================================================
+Kết nối tới kaggle.com bị chặn nên toàn bộ lưới được chạy bằng run_local.py (cùng core.py + grid.py).
+  python run_local.py --workers 4 --threads 1     # chạy các cấu hình chưa xong trong grid.py (từ rẻ đến đắt)
+  python extras.py                                # Logistic Regression baseline + 3 Voting + 2 Stacking
+  python analyze.py                               # vẽ đồ thị + bảng (results/)
+Cần: pip install scikit-learn xgboost lightgbm catboost pandas pyarrow matplotlib openpyxl tabulate
+
+Kết quả hiện có: 276/394 cấu hình của lưới + 2 LR + 3 Voting + 2 Stacking = 283 mô hình.
+118 cấu hình nặng nhất chưa chạy (danh sách: results/cau_hinh_chua_chay.csv); chạy lại run_local.py sẽ chạy tiếp phần này.
+Thời gian huấn luyện: các mô hình cây/boosting đo với 1 luồng CPU/mô hình; LR/Voting/Stacking đo với 4 luồng.
+Cách chia: train/valid có sẵn trong data_clean (train_test_split 80/20, stratify, seed 42). Early stopping dùng 10% của train, không dùng valid.
+Thư mục results/preds (dự đoán từng mô hình, ~330 MB) không được chép về máy; analyze.py cần nó cho đồ thị ROC/PR, ensemble và file nộp.

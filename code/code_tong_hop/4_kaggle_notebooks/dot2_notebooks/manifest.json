@@ -1,0 +1,274 @@
+[
+ {
+  "k": 1,
+  "title": "CS115 Train 01 RandomForest 1/3 - 8 configs",
+  "slug": "cs115-train-01-randomforest-1-3-8-configs",
+  "acc": "creeperthnh",
+  "n": 8,
+  "est_h": 2.29,
+  "ids": [
+   "RF_036",
+   "RF_009",
+   "RF_033",
+   "RF_030",
+   "RF_007",
+   "RF_038",
+   "RF_035",
+   "RF_013"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train01"
+ },
+ {
+  "k": 2,
+  "title": "CS115 Train 02 RandomForest 2/3 - 7 configs",
+  "slug": "cs115-train-02-randomforest-2-3-7-configs",
+  "acc": "hihihaha2kk",
+  "n": 7,
+  "est_h": 2.21,
+  "ids": [
+   "RF_019",
+   "RF_021",
+   "RF_034",
+   "RF_031",
+   "RF_042",
+   "RF_012",
+   "RF_040"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train02"
+ },
+ {
+  "k": 3,
+  "title": "CS115 Train 03 RandomForest 3/3 - 9 configs",
+  "slug": "cs115-train-03-randomforest-3-3-9-configs",
+  "acc": "helloworld2kk7",
+  "n": 9,
+  "est_h": 2.29,
+  "ids": [
+   "RF_029",
+   "RF_017",
+   "RF_025",
+   "RF_023",
+   "RF_010",
+   "RF_041",
+   "RF_039",
+   "RF_011",
+   "RF_037"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train03"
+ },
+ {
+  "k": 4,
+  "title": "CS115 Train 04 ExtraTrees - 7 configs",
+  "slug": "cs115-train-04-extratrees-7-configs",
+  "acc": "helloworld2kk7",
+  "n": 7,
+  "est_h": 1.79,
+  "ids": [
+   "ET_013",
+   "ET_011",
+   "ET_009",
+   "ET_014",
+   "ET_004",
+   "ET_006",
+   "ET_007"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train04"
+ },
+ {
+  "k": 5,
+  "title": "CS115 Train 05 Bagging 1/2 - 7 configs",
+  "slug": "cs115-train-05-bagging-1-2-7-configs",
+  "acc": "helloworld2kk7",
+  "n": 7,
+  "est_h": 1.64,
+  "ids": [
+   "BAG_014",
+   "BAG_019",
+   "BAG_015",
+   "BAG_023",
+   "BAG_022",
+   "BAG_010",
+   "BAG_011"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train05"
+ },
+ {
+  "k": 6,
+  "title": "CS115 Train 06 Bagging 2/2 - 7 configs",
+  "slug": "cs115-train-06-bagging-2-2-7-configs",
+  "acc": "creeperthnh",
+  "n": 7,
+  "est_h": 1.55,
+  "ids": [
+   "BAG_020",
+   "BAG_021",
+   "BAG_024",
+   "BAG_027",
+   "BAG_025",
+   "BAG_006",
+   "BAG_028"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train06"
+ },
+ {
+  "k": 7,
+  "title": "CS115 Train 07 AdaBoost 1/2 - 5 configs",
+  "slug": "cs115-train-07-adaboost-1-2-5-configs",
+  "acc": "hihihaha2kk",
+  "n": 5,
+  "est_h": 2.36,
+  "ids": [
+   "ADA_007",
+   "ADA_008",
+   "ADA_006",
+   "ADA_012",
+   "ADA_014"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train07"
+ },
+ {
+  "k": 8,
+  "title": "CS115 Train 08 AdaBoost 2/2 - 6 configs",
+  "slug": "cs115-train-08-adaboost-2-2-6-configs",
+  "acc": "creeperthnh",
+  "n": 6,
+  "est_h": 2.59,
+  "ids": [
+   "ADA_015",
+   "ADA_005",
+   "ADA_009",
+   "ADA_011",
+   "ADA_004",
+   "ADA_013"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train08"
+ },
+ {
+  "k": 9,
+  "title": "CS115 Train 09 GradientBoosting 1/2 - 8 configs",
+  "slug": "cs115-train-09-gradientboosting-1-2-8-configs",
+  "acc": "helloworld2kk7",
+  "n": 8,
+  "est_h": 2.43,
+  "ids": [
+   "GB_003",
+   "GB_020",
+   "GB_006",
+   "GB_005",
+   "GB_022",
+   "GB_016",
+   "GB_012",
+   "GB_004"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train09"
+ },
+ {
+  "k": 10,
+  "title": "CS115 Train 10 GradientBoosting 2/2 - 8 configs",
+  "slug": "cs115-train-10-gradientboosting-2-2-8-configs",
+  "acc": "hihihaha2kk",
+  "n": 8,
+  "est_h": 2.36,
+  "ids": [
+   "GB_015",
+   "GB_011",
+   "GB_009",
+   "GB_023",
+   "GB_021",
+   "GB_008",
+   "GB_017",
+   "GB_013"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train10"
+ },
+ {
+  "k": 11,
+  "title": "CS115 Train 11 CatBoost + HistGB - 16 configs",
+  "slug": "cs115-train-11-catboost-histgb-16-configs",
+  "acc": "helloworld2kk7",
+  "n": 16,
+  "est_h": 2.24,
+  "ids": [
+   "CAT_030",
+   "CAT_003",
+   "CAT_022",
+   "CAT_021",
+   "CAT_002",
+   "CAT_028",
+   "CAT_009",
+   "HGB_038",
+   "HGB_039",
+   "HGB_045",
+   "HGB_037",
+   "HGB_040",
+   "HGB_041",
+   "HGB_044",
+   "HGB_042",
+   "HGB_046"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train11"
+ },
+ {
+  "k": 12,
+  "title": "CS115 Train 12 XGBoost + XGB-RF 1/2 - 9 configs",
+  "slug": "cs115-train-12-xgboost-xgb-rf-1-2-9-configs",
+  "acc": "creeperthnh",
+  "n": 9,
+  "est_h": 1.94,
+  "ids": [
+   "XGB_051",
+   "XGB_050",
+   "XGB_014",
+   "XGB_058",
+   "XGB_059",
+   "XGB_060",
+   "XGB_056",
+   "XGBRF_006",
+   "XGBRF_004"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train12"
+ },
+ {
+  "k": 13,
+  "title": "CS115 Train 13 XGBoost + XGB-RF 2/2 - 9 configs",
+  "slug": "cs115-train-13-xgboost-xgb-rf-2-2-9-configs",
+  "acc": "hihihaha2kk",
+  "n": 9,
+  "est_h": 1.91,
+  "ids": [
+   "XGB_055",
+   "XGB_054",
+   "XGB_002",
+   "XGB_053",
+   "XGB_052",
+   "XGB_048",
+   "XGB_049",
+   "XGB_043",
+   "XGBRF_005"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train13"
+ },
+ {
+  "k": 14,
+  "title": "CS115 Train 14 LightGBM + LGBM-RF - 12 configs",
+  "slug": "cs115-train-14-lightgbm-lgbm-rf-12-configs",
+  "acc": "creeperthnh",
+  "n": 12,
+  "est_h": 1.97,
+  "ids": [
+   "LGB_068",
+   "LGB_056",
+   "LGB_055",
+   "LGB_066",
+   "LGB_002",
+   "LGB_054",
+   "LGB_058",
+   "LGB_062",
+   "LGB_067",
+   "LGB_051",
+   "LGB_065",
+   "LGBRF_003"
+  ],
+  "dir": "/tmp/claude-0/-home-user/a340a030-657b-5a1d-979e-7c788e96124a/scratchpad/nb14/train14"
+ }
+]

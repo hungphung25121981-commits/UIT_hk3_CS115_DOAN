@@ -1,0 +1,108 @@
+# ==========================================
+# Python & Packaging
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+*.manifest
+*.spec
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Jupyter Notebook & Caches
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Secrets, Credentials & Kaggle Tokens
+# (Giữ lại accounts.example.json làm file mẫu)
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+accounts.json
+modeling/accounts.json
+code/code_tong_hop/3_huan_luyen/accounts.json
+
+# ==========================================
+# Runtime Outputs & Temporary Directories
+# ==========================================
+modeling/runs/
+modeling/results/
+_tam_kaggle/
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# OS & Office Temporary / Lock Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+~$*.xlsx
+~$*.doc
+~$*.ppt
+~$*.xls
+
+# ==========================================
+# IDE / Editors
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Dữ liệu lớn & bảo mật data (CSV / Parquet) - Không đẩy lên repo
+# Lấy dữ liệu gốc từ Kaggle: https://www.kaggle.com/competitions/playground-series-s6e11
+# (Slide/Báo cáo .pptx, .docx, .pdf được quản lý qua Git LFS trong .gitattributes)
+# ==========================================
+*.csv
+*.parquet
+*.zip
+# *.npy
+# *.pkl
+# *.joblib
+# *.pt
+# *.pth

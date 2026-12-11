@@ -1,0 +1,32 @@
+[Ghi chú khi gom code] Thư mục dataset\ (data + kết quả cũ + code để upload) vẫn nằm ở <gốc dự án>\kaggle_upload\dataset\;
+4 notebook của đợt này nằm ở dot1_notebooks\. Đợt chạy thật sau đó dùng 14 notebook trong dot2_notebooks\. Xem README.md.
+
+ĐƯA LÊN KAGGLE (làm tay, ~10 phút) — vì máy chủ của Claude và máy bạn (qua Claude) đều bị chặn truy cập kaggle.com
+=================================================================================================
+Thư mục này:
+  dataset\     -> upload thành 1 dataset riêng tư tên  cs115-fraud-clean
+                  (data đã xử lý 48 biến + kết quả 283 mô hình đã chạy + code)
+  notebooks\   -> 4 notebook:
+     cs115-trees-con-lai-1/2/3.ipynb : chạy tiếp 118 cấu hình còn lại (mỗi cái ~40 cấu hình, ước ~3–6 giờ trên CPU Kaggle)
+     cs115-tong-hop-ket-qua.ipynb    : gộp kết quả cũ + mới, xuất bảng CSV/Excel + toàn bộ đồ thị
+
+BƯỚC 1 – Dataset (chỉ làm ở acc 1; nếu dùng 3 acc thì làm ở cả 3 acc)
+  kaggle.com > Create > New Dataset > kéo thả TOÀN BỘ nội dung thư mục dataset\ (giữ cả thư mục prior_results và code)
+  Đặt tên: cs115-fraud-clean, để Private > Create.
+
+BƯỚC 2 – Chạy tiếp (mỗi notebook 1 acc để 3 cái chạy song song; hoặc cả 3 ở 1 acc — Kaggle cho chạy đồng thời vài notebook CPU)
+  Create > New Notebook > File > Import Notebook > chọn cs115-trees-con-lai-1.ipynb
+  Add Input > Your Datasets > cs115-fraud-clean.  Accelerator: None. Internet: tắt cũng được.
+  Bấm Save Version > "Save & Run All (Commit)" > Save.  Đóng tab được, Kaggle tự chạy nền (tối đa 12 giờ).
+  Lặp lại với -2 và -3.
+
+BƯỚC 3 – Tổng hợp (sau khi 3 notebook xong; chạy giữa chừng cũng được)
+  Import cs115-tong-hop-ket-qua.ipynb. Add Input: dataset cs115-fraud-clean
+  + Output của 3 notebook ở bước 2 (Add Input > Your Work > Notebooks; nếu ở acc khác thì phải Share notebook đó cho acc này trước,
+    hoặc tải results.jsonl + preds.zip của từng notebook về rồi thêm vào 1 dataset mới và gắn vào).
+  Save & Run All. Kết quả nằm ở Output > modeling/results/.
+
+Ghi chú
+  - Cấu hình nào đã chạy rồi sẽ không chạy lại; notebook tổng hợp tự gộp và ưu tiên kết quả mới.
+  - Thời gian train trên Kaggle (4 luồng) không so trực tiếp được với kết quả cũ (1 luồng/mô hình).
+  - Token Kaggle: KHÔNG cần cho cách này. Hãy xoá D:\CS115\modeling\accounts.json và thu hồi 3 token đã gửi trong chat (Kaggle > Settings > API).

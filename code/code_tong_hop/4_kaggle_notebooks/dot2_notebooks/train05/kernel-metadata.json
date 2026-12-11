@@ -1,0 +1,17 @@
+{
+ "id": "helloworld2kk7/cs115-train-05-bagging-1-2-7-configs",
+ "title": "CS115 Train 05 Bagging 1/2 - 7 configs",
+ "code_file": "cs115-train-05-bagging-1-2-7-configs.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "helloworld2kk7/cs115-fraud-clean"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "keywords": []
+}

@@ -1,0 +1,17 @@
+{
+ "id": "hihihaha2kk/cs115-train-10-gradientboosting-2-2-8-configs",
+ "title": "CS115 Train 10 GradientBoosting 2/2 - 8 configs",
+ "code_file": "cs115-train-10-gradientboosting-2-2-8-configs.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "hihihaha2kk/cs115-fraud-clean"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "keywords": []
+}

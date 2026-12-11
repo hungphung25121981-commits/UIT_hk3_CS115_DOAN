@@ -1,0 +1,17 @@
+# Thư viện cần cho toàn bộ code (pip install -r requirements.txt)
+# Phiên bản đã dùng khi chạy ra kết quả: Python 3.13, scikit-learn 1.9.1, xgboost 3.4.1,
+# lightgbm 4.7.0, catboost 1.2.10, numpy 2.5.3, pandas 3.0.5
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost
+lightgbm
+catboost
+matplotlib
+openpyxl
+reportlab
+pillow
+tabulate
+# Chỉ cần nếu dùng 3_huan_luyen/orchestrator.py (tự đẩy job lên Kaggle)
+kaggle

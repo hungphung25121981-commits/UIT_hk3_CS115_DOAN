@@ -1,0 +1,8 @@
+{
+  "_ghi_chu": "FILE MẪU, không có token thật. Muốn dùng orchestrator.py: chép thành accounts.json, đặt ở <gốc dự án>/modeling/accounts.json (KHÔNG đặt trong thư mục code), điền token Kaggle (KGAT_...). Để trống username thì script tự dò. KHÔNG chia sẻ file thật.",
+  "accounts": [
+    {"name": "acc1", "token": "DIEN_TOKEN_KAGGLE_O_DAY", "username": ""},
+    {"name": "acc2", "token": "DIEN_TOKEN_KAGGLE_O_DAY", "username": ""},
+    {"name": "acc3", "token": "DIEN_TOKEN_KAGGLE_O_DAY", "username": ""}
+  ]
+}

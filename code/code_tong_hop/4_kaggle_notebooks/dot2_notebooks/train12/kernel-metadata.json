@@ -1,0 +1,17 @@
+{
+ "id": "creeperthnh/cs115-train-12-xgboost-xgb-rf-1-2-9-configs",
+ "title": "CS115 Train 12 XGBoost + XGB-RF 1/2 - 9 configs",
+ "code_file": "cs115-train-12-xgboost-xgb-rf-1-2-9-configs.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "creeperthnh/cs115-fraud-clean"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "keywords": []
+}
