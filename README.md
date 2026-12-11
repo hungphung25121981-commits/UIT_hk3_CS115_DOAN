@@ -17,10 +17,8 @@ Cấu trúc dưới đây phản ánh chính xác các tệp và thư mục hi�
 ├── .gitignore                                     # Loại trừ dữ liệu (.csv, .parquet, .zip), token & output chạy
 ├── README.md                                      # Tài liệu tổng quan dự án (file này)
 │
-├── Benchmark_with_other_models/                   # Đối sánh đa mô hình (Tree, Linear, Bayesian, Deep Tabular)
-│   ├── Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx
+├── Benchmark_with_other_models/                   # Đối sánh đa mô hình (biểu đồ benchmark CPU vs. GPU)
 │   └── Data_preprocessing/
-│       ├── Data_preprocessing.docx                # Báo cáo thiết kế 2 nhánh tiền xử lý (Linear/Bayes & Deep Tabular)
 │       └── benchmark_figure/                      # 7 biểu đồ nghiệm thu benchmark (CPU vs. GPU)
 │           ├── Copy of 01_accuracy_ranked_grid.png
 │           ├── Copy of 02_overfitting_gap_ranked.png
@@ -95,6 +93,8 @@ Cấu trúc dưới đây phản ánh chính xác các tệp và thư mục hi�
 ├── reports/                                       # Báo cáo chuyên đề & tổng hợp kết quả
 │   ├── Bao_cao_tien_xu_ly.pdf                     # Báo cáo EDA, đặc trưng & sanity check
 │   ├── Bao_Cao_Toan_Hoc_Bagging_va_Boosting.docx  # Cơ sở toán học Bagging, Boosting & biến thể
+│   ├── Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx  # Báo cáo nghiệm thu benchmark CPU/GPU
+│   ├── Data_preprocessing.docx                    # Báo cáo thiết kế 2 nhánh tiền xử lý (Linear/Bayes & Deep Tabular)
 │   └── sieu_tham_so.docx                          # Phân tích lưới 401 cấu hình & tác động siêu tham số
 │
 └── SLIDE FINAL/
@@ -111,14 +111,14 @@ Cấu trúc dưới đây phản ánh chính xác các tệp và thư mục hi�
 ### 1. Đối sánh đa mô hình — [`Benchmark_with_other_models/`](Benchmark_with_other_models/)
 Mở rộng phạm vi đánh giá từ hệ thống mô hình cây sang các họ mô hình khác (**Linear**, **Bayesian**, **Deep Tabular**) trên cả **CPU** và **GPU**:
 
-- **Hai nhánh tiền xử lý chuyên biệt** ([`Data_preprocessing.docx`](Benchmark_with_other_models/Data_preprocessing/Data_preprocessing.docx)):
+- **Hai nhánh tiền xử lý chuyên biệt** ([`reports/Data_preprocessing.docx`](reports/Data_preprocessing.docx)):
   - **Pipeline 1 (Linear & Bayesian Models):** Sinh 2 đặc trưng (`n_risk_flags`, `amount_to_balance`), biến đổi `log1p` cho 5 cột đuôi dài, chuẩn hóa `StandardScaler` và **Out-of-Fold Target Encoding** (`cv=5`, `smooth=10.0`) cho 5 biến phân loại.
   - **Pipeline 2 (Deep Tabular Models):** Áp dụng `log1p` + `StandardScaler` cho 21 cột liên tục kết hợp **Label Encoding** cho 5 cột phân loại làm đầu vào tầng Entity Embedding.
 - **Thực nghiệm 22 cấu hình mô hình (CPU vs. GPU):**
   - **Tree / Bagging / Boosting:** Random Forest (`sklearn` CPU & `cuML` GPU), XGBoost (CPU & CUDA `hist`), LightGBM (CPU & GPU).
   - **Linear & Bayesian (tối ưu Optuna 15 trials):** Logistic Regression (`None`, `L1`, `L2`, `ElasticNet`), Ridge Classifier, SGD Classifier, Gaussian Naive Bayes.
   - **Deep Tabular (GPU PyTorch):** TabNet (`pytorch-tabnet`), FT-Transformer và TabularResNet (`rtdl_revisiting_models`).
-- **Nghiệm thu theo 4 trục tiêu chí** ([`Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx`](Benchmark_with_other_models/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx) và 7 biểu đồ trong [`benchmark_figure/`](Benchmark_with_other_models/Data_preprocessing/benchmark_figure/)):
+- **Nghiệm thu theo 4 trục tiêu chí** ([`Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx`](reports/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx) và 7 biểu đồ trong [`benchmark_figure/`](Benchmark_with_other_models/Data_preprocessing/benchmark_figure/)):
   1. **Chất lượng dự đoán:** PR-AUC, ROC-AUC, F1-Score, Recall@FPR1%.
   2. **Khả năng tổng quát hóa:** Overfitting Gap (`Train PR-AUC - Valid PR-AUC`).
   3. **Hiệu suất phần cứng:** Train Time, Inference Latency ở 3 quy mô lô (Small = 1,000; Medium = 10,000; Large = toàn bộ tập test) và GPU Speedup.
@@ -134,8 +134,8 @@ Mở rộng phạm vi đánh giá từ hệ thống mô hình cây sang các h�
 
 | Tài liệu & Mã nguồn liên quan | Mô tả |
 |---|---|
-| [`Benchmark_with_other_models/Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx`](Benchmark_with_other_models/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx) | Báo cáo nghiệm thu 7 biểu đồ & bảng Final 6 Models |
-| [`Benchmark_with_other_models/Data_preprocessing/Data_preprocessing.docx`](Benchmark_with_other_models/Data_preprocessing/Data_preprocessing.docx) | Báo cáo thiết kế Pipeline 1 (Target Encoding) & Pipeline 2 (Label Encoding) |
+| [`reports/Báo Cáo Nghiệm Thu Đánh Giá Mô Hình (Model Benchmarking) - CS115.docx`](reports/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx) | Báo cáo nghiệm thu 7 biểu đồ & bảng Final 6 Models |
+| [`reports/Data_preprocessing.docx`](reports/Data_preprocessing.docx) | Báo cáo thiết kế Pipeline 1 (Target Encoding) & Pipeline 2 (Label Encoding) |
 | [`Benchmark_with_other_models/Data_preprocessing/benchmark_figure/`](Benchmark_with_other_models/Data_preprocessing/benchmark_figure/) | 7 biểu đồ đánh giá hiệu năng & độ chính xác CPU/GPU |
 | [`code/code_tong_hop/3_huan_luyen/grid.py`](code/code_tong_hop/3_huan_luyen/grid.py) | Định nghĩa lưới 394 cấu hình (gồm 60 XGBoost & 6 XGBoost-RF) |
 | [`code/code_tong_hop/4_kaggle_notebooks/dot2_notebooks/train12/`](code/code_tong_hop/4_kaggle_notebooks/dot2_notebooks/train12/) & [`train13/`](code/code_tong_hop/4_kaggle_notebooks/dot2_notebooks/train13/) | Kaggle notebooks huấn luyện các cấu hình XGBoost & XGBoost-RF |
@@ -195,7 +195,7 @@ Chi tiết từng file và luồng dữ liệu xem tại [`code/code_tong_hop/RE
 | **DecisionTree** | `DT_025` | **0.4450** | ROC-AUC = 0.9255, Gap = 0.018 |
 
 ### B. Kết quả Benchmark 22 Cấu hình CPU vs. GPU (`Benchmark_with_other_models/`)
-*(Bảng Final 6 Models từ [`Báo Cáo Nghiệm Thu Đánh Giá Mô Hình`](Benchmark_with_other_models/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx))*
+*(Bảng Final 6 Models từ [`Báo Cáo Nghiệm Thu Đánh Giá Mô Hình`](reports/B%C3%A1o%20C%C3%A1o%20Nghi%E1%BB%87m%20Thu%20%C4%90%C3%A1nh%20Gi%C3%A1%20M%C3%B4%20H%C3%ACnh%20%28Model%20Benchmarking%29%20-%20CS115.docx))*
 
 | Thiết bị | Mô hình | PR-AUC | ROC-AUC | F1 | Recall@FPR1% | Overfit Gap | Train Time (s) | Latency Large (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
